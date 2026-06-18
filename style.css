@@ -409,7 +409,8 @@ body {
 .finale-bg { background: #ffb6c1; }
 
 .finale-text-layer { 
-    margin-top: auto; 
+    margin-top: 20px; 
+    margin-bottom: 20px;
     z-index: 10; 
 }
 
@@ -422,19 +423,16 @@ body {
     width: 95%; 
     max-width: 400px; 
     margin: 0 auto;
-    
-    /* Batasi tinggi kartu agar tidak menabrak batas layar */
-    max-height: 55dvh; 
-    overflow-y: auto; 
 }
 
-/* Kustomisasi scrollbar untuk kartu finale agar tetap estetik */
-.finale-card::-webkit-scrollbar {
-    width: 4px;
+#scene-finale {
+    justify-content: flex-start;
+    padding-top: 40px;
 }
-.finale-card::-webkit-scrollbar-thumb {
-    background: rgba(216, 27, 96, 0.3);
-    border-radius: 10px;
+
+#scene-finale .action-layer {
+    margin-top: 20px;
+    margin-bottom: 40px;
 }
 .finale-title {
     color: var(--text-pink); 
