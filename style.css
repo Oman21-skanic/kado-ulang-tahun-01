@@ -409,30 +409,36 @@ body {
 .finale-bg { background: #ffb6c1; }
 
 .finale-text-layer { 
-    margin-top: 20px; 
-    margin-bottom: 20px;
+    display: block;
+    margin-top: 0; 
+    margin-bottom: 30px;
     z-index: 10; 
 }
 
 .finale-card {
     background: rgba(255, 255, 255, 0.85); 
     border-radius: 20px;
-    padding: 25px 15px; 
+    padding: 30px 20px; 
     box-shadow: 0 10px 30px rgba(216, 27, 96, 0.15);
     border: 3px solid var(--white); 
-    width: 95%; 
-    max-width: 400px; 
+    width: 100%; /* Diperlebar agar tidak kurus di HP */
+    max-width: 450px; 
     margin: 0 auto;
+    display: inline-block;
+    text-align: center;
 }
 
 #scene-finale {
-    justify-content: flex-start;
-    padding-top: 40px;
+    display: block; /* Menggunakan Block layout untuk jaminan 100% bisa di-scroll tanpa bug flexbox HP */
+    padding: 80px 15px 120px 15px; /* Jarak ekstra jauh di atas dan bawah agar kelihatan semua ujungnya */
+    text-align: center;
 }
 
 #scene-finale .action-layer {
-    margin-top: 20px;
-    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 .finale-title {
     color: var(--text-pink); 
