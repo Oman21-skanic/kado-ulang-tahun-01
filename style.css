@@ -422,6 +422,19 @@ body {
     width: 95%; 
     max-width: 400px; 
     margin: 0 auto;
+    
+    /* Batasi tinggi kartu agar tidak menabrak batas layar */
+    max-height: 55dvh; 
+    overflow-y: auto; 
+}
+
+/* Kustomisasi scrollbar untuk kartu finale agar tetap estetik */
+.finale-card::-webkit-scrollbar {
+    width: 4px;
+}
+.finale-card::-webkit-scrollbar-thumb {
+    background: rgba(216, 27, 96, 0.3);
+    border-radius: 10px;
 }
 .finale-title {
     color: var(--text-pink); 
