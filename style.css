@@ -23,7 +23,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 100vh; /* Fallback */
+    height: 100dvh;
 }
 
 /* MUSIC TOGGLE BUTTON */
@@ -55,7 +56,8 @@ body {
 #app-container {
     width: 100%;
     max-width: 500px; 
-    height: 100vh;
+    height: 100vh; /* Fallback */
+    height: 100dvh;
     position: relative;
 }
 
@@ -68,7 +70,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 20px 20px 40px 20px; /* Padding bawah diperbesar untuk home button HP */
     opacity: 0;
     pointer-events: none;
     transform: scale(0.95);
@@ -123,8 +125,8 @@ body {
 }
 
 .gif-media {
-    max-width: 200px;
-    max-height: 200px;
+    max-width: 180px;
+    max-height: 180px;
     object-fit: contain;
 }
 
@@ -215,7 +217,7 @@ body {
 .numpad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 10px; /* Gap dikurangi agar tidak terlalu panjang */
     width: 100%;
     max-width: 240px; 
     margin: 0 auto;
@@ -224,11 +226,11 @@ body {
     background: var(--white);
     border: 3px solid var(--btn-border);
     color: var(--btn-border);
-    font-size: 1.4rem;
+    font-size: 1.3rem; /* Sedikit dikecilkan */
     font-weight: 900;
     border-radius: 50%; 
-    width: 65px;
-    height: 65px;
+    width: 60px; /* Sedikit dikecilkan */
+    height: 60px;
     display: flex;
     justify-content: center;
     align-items: center;
