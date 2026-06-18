@@ -61,20 +61,22 @@ body {
     position: relative;
 }
 
-/* SCENE LAYOUT */
+/* SCENE LAYOUT - Diperbarui agar bisa di-scroll tanpa memotong konten atas */
 .scene {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start; /* Berubah dari center untuk mengizinkan scroll */
     align-items: center;
-    padding: 20px 20px 40px 20px; /* Padding bawah diperbesar untuk home button HP */
+    padding: 40px 20px 80px 20px; /* Padding atas bawah ekstra aman untuk browser & home bar */
     opacity: 0;
     pointer-events: none;
     transform: scale(0.95);
     transition: opacity 0.5s ease, transform 0.5s ease;
+    overflow-y: auto; /* Mengizinkan scroll jika kepanjangan */
+    overflow-x: hidden;
 }
 
 .scene.active {
@@ -89,6 +91,7 @@ body {
     justify-content: center;
     align-items: flex-end; 
     width: 100%;
+    margin-top: auto; /* Trik agar konten tetap ke tengah jika layar luas */
     margin-bottom: 5px; 
 }
 
@@ -108,6 +111,7 @@ body {
     align-items: center;
     justify-content: flex-start;
     width: 100%;
+    margin-bottom: auto; /* Trik agar konten tetap ke tengah jika layar luas */
     gap: 15px;
 }
 
@@ -119,14 +123,14 @@ body {
 }
 
 .text-layer p.long-text {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     line-height: 1.5;
     font-weight: 600;
 }
 
 .gif-media {
-    max-width: 180px;
-    max-height: 180px;
+    max-width: 160px;
+    max-height: 160px;
     object-fit: contain;
 }
 
@@ -160,7 +164,7 @@ body {
     color: var(--white);
     border: 3px solid var(--btn-border);
     padding: 12px 30px;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     border-radius: 25px;
     font-weight: 900;
     cursor: pointer;
@@ -217,7 +221,7 @@ body {
 .numpad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px; /* Gap dikurangi agar tidak terlalu panjang */
+    gap: 10px; 
     width: 100%;
     max-width: 240px; 
     margin: 0 auto;
@@ -226,11 +230,11 @@ body {
     background: var(--white);
     border: 3px solid var(--btn-border);
     color: var(--btn-border);
-    font-size: 1.3rem; /* Sedikit dikecilkan */
+    font-size: 1.3rem; 
     font-weight: 900;
     border-radius: 50%; 
-    width: 60px; /* Sedikit dikecilkan */
-    height: 60px;
+    width: 55px; 
+    height: 55px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -265,7 +269,7 @@ body {
 /* ========================================= */
 
 .book-wrapper {
-    flex: 1;
+    flex: none; /* Berubah dari 1 agar tingginya pas dengan isi */
     width: 100%;
     display: flex;
     justify-content: center;
@@ -273,20 +277,19 @@ body {
     perspective: 1000px;
     margin-bottom: 20px;
     position: relative;
-    overflow: hidden;
+    /* Dihilangkan overflow:hidden agar bayangan aman */
 }
 
 .book-page {
     background-color: var(--book-bg);
     width: 90%;
     max-width: 350px;
-    height: 90%;
-    max-height: 480px;
+    /* Hilangkan batasan absolute height agar teks panjang bisa mendorong halaman ke bawah jika diperlukan */
+    padding: 20px 20px 40px 20px; 
     border-radius: 5px 15px 15px 5px;
     box-shadow: 
-        inset 4px 0 10px rgba(0,0,0,0.1), /* Spine shadow */
+        inset 4px 0 10px rgba(0,0,0,0.1), 
         5px 5px 15px rgba(216, 27, 96, 0.2);
-    padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -296,7 +299,6 @@ body {
     transform-origin: left center;
 }
 
-/* Efek garis buku tua / scrapbook */
 .book-page::before {
     content: '';
     position: absolute;
@@ -309,7 +311,7 @@ body {
 
 .book-photo {
     width: 100%;
-    height: 200px;
+    height: 180px;
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
@@ -322,22 +324,20 @@ body {
 .book-text {
     font-family: 'Kalam', cursive, var(--font-main);
     color: #4a4a4a;
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.5;
     text-align: center;
     font-weight: 600;
-    flex: 1;
 }
 
 .page-number {
     position: absolute;
-    bottom: 15px;
-    font-size: 0.9rem;
+    bottom: 10px;
+    font-size: 0.85rem;
     color: #aaa;
     font-weight: bold;
 }
 
-/* Navigasi Buku */
 .book-nav {
     display: flex;
     justify-content: space-between;
@@ -345,6 +345,7 @@ body {
     width: 90%;
     max-width: 350px;
     gap: 15px;
+    margin-bottom: auto; /* Untuk trik centering flex */
 }
 
 .nav-arrow {
@@ -352,9 +353,9 @@ body {
     color: var(--btn-pink);
     border: 3px solid var(--btn-border);
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
     font-weight: bold;
     display: flex;
     justify-content: center;
@@ -392,7 +393,6 @@ body {
 .anim-slide-out-right { animation: slideOutRight 0.4s forwards ease-in-out; }
 .anim-slide-in-left { animation: slideInLeft 0.4s forwards ease-in-out; }
 
-/* Animasi Menutup Buku Total */
 @keyframes closeBook {
     0% { transform: scale(1) rotateY(0deg); opacity: 1; }
     50% { transform: scale(0.8) rotateY(-90deg); opacity: 0.5; }
@@ -407,17 +407,35 @@ body {
 /* FINALE CARD & BACKGROUND                  */
 /* ========================================= */
 .finale-bg { background: #ffb6c1; }
-.finale-text-layer { flex: 2; align-items: center; z-index: 10; }
+
+.finale-text-layer { 
+    margin-top: auto; 
+    z-index: 10; 
+}
+
 .finale-card {
-    background: rgba(255, 255, 255, 0.85); border-radius: 20px;
-    padding: 30px 20px; box-shadow: 0 10px 30px rgba(216, 27, 96, 0.15);
-    border: 3px solid var(--white); width: 90%; max-width: 400px; margin: 0 auto;
+    background: rgba(255, 255, 255, 0.85); 
+    border-radius: 20px;
+    padding: 25px 15px; 
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.15);
+    border: 3px solid var(--white); 
+    width: 95%; 
+    max-width: 400px; 
+    margin: 0 auto;
 }
 .finale-title {
-    color: var(--text-pink); font-size: 2.2rem !important; font-weight: 900;
-    margin-bottom: 15px; text-transform: capitalize; line-height: 1.2;
+    color: var(--text-pink); 
+    font-size: 1.6rem !important; 
+    font-weight: 900;
+    margin-bottom: 10px; 
+    text-transform: capitalize; 
+    line-height: 1.2;
 }
-.finale-text { color: var(--text-pink); font-size: 1.1rem !important; line-height: 1.6; }
+.finale-text { 
+    color: var(--text-pink); 
+    font-size: 0.95rem !important; 
+    line-height: 1.5; 
+}
 
 #hearts-container {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -430,9 +448,8 @@ body {
 @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
 
 @media (max-width: 380px) {
-    .num-btn, .del-btn { width: 55px; height: 55px; font-size: 1.2rem; }
+    .num-btn, .del-btn { width: 50px; height: 50px; font-size: 1.2rem; }
     .text-layer h1 { font-size: 1.3rem; }
     .btn-main { padding: 10px 20px; font-size: 1rem; }
-    .finale-title { font-size: 1.8rem !important; }
-    .book-page { height: 95%; padding: 15px; }
+    .finale-title { font-size: 1.4rem !important; }
 }
